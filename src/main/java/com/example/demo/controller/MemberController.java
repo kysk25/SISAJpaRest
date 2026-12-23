@@ -26,12 +26,12 @@ public class MemberController {
     private final MemberService memberService;
     private final ArticleService articleService;
 
-    @PostMapping
-    @ResponseStatus(HttpStatus.CREATED)
-    public MemberResponse post(@RequestBody MemberRequest memberRequest) {
-        //return memberRepository.save(member);
-        return memberService.create(memberRequest);
-    }
+//    @PostMapping
+//    @ResponseStatus(HttpStatus.CREATED)
+//    public MemberResponse post(@RequestBody MemberRequest memberRequest) {
+//        //return memberRepository.save(member);
+//        return memberService.create(memberRequest);
+//    }
 
     @GetMapping
     public List<MemberResponse> getAll() {
@@ -58,11 +58,17 @@ public class MemberController {
         memberService.deleteById(id);
     }
 
-    @PostMapping("/{id}/articles")
+    @PostMapping
     @ResponseStatus(HttpStatus.CREATED)
-    public ArticleResponse postArticle(@PathVariable("id") Long id, @RequestBody ArticleRequest articleRequest) {
-        return articleService.create(id, articleRequest);
+    public List<MemberResponse> postBatch(
+            @RequestBody List<MemberRequest> memberRequests) {
+        return memberService.createBatch(memberRequests);
     }
+//    @PostMapping("/{id}/articles")
+//    @ResponseStatus(HttpStatus.CREATED)
+//    public ArticleResponse postArticle(@PathVariable("id") Long id, @RequestBody ArticleRequest articleRequest) {
+//        return articleService.create(id, articleRequest);
+//    }
 //
 //    @GetMapping("/{id}/articles")
 //    public void getArticle(@PathVariable("id") Long id, HttpServletResponse response) throws ServletException, IOException {
